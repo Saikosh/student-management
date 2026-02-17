@@ -1,0 +1,32 @@
+@startuml
+class Student {
+  - studentID : int
+  - name : string
+  - course : string
+  - yearLevel : int
+  + enroll()
+  + viewGrades()
+}
+
+class Teacher {
+  - teacherID : int
+  - name : string
+  - subject : string
+  + encodeGrades()
+}
+
+class Subject {
+  - subjectCode : string
+  - subjectName : string
+  - units : int
+}
+
+class Enrollment {
+  - enrollmentID : int
+  - date : Date
+}
+
+Student -- Enrollment
+Subject -- Enrollment
+Teacher -- Subject
+@enduml
